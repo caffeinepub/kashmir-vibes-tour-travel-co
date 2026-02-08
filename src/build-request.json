@@ -1,0 +1,237 @@
+{
+  "kind": "build_request",
+  "title": "Kashmir Vibes Tour & Travel Co — Premium multi-page marketing site with packages and inquiry flow",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a cohesive, modern, mobile-first marketing website for the travel agency “Kashmir Vibes Tour & Travel Co” with a consistent navigation header and footer, and sections/pages: Home, About Us, Tour Packages, Custom Tour Planner, Gallery, Testimonials, Contact Us.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-3"
+        ],
+        "quotes": [
+          "Create a modern, professional, mobile-friendly website for a travel agency named Kashmir Vibes Tour & Travel Co.",
+          "Pages to Include: 1. Home 2. About Us 3. Tour Packages 4. Custom Tour Planner 5. Gallery 6. Testimonials 7. Contact Us"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A responsive header navigation provides access to all 7 pages/sections on desktop and mobile.",
+        "Each page has clear headings, readable typography, and consistent spacing.",
+        "Footer includes business name, address, email, phone numbers, and social icons placeholders/links."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement an elegant, scenic, welcoming visual theme inspired by Kashmir’s nature (mountains/lakes/gardens/snow) with a premium, trustworthy feel, using smooth but lightweight animations and consistent Tailwind-based styling across all pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-3"
+        ],
+        "quotes": [
+          "Design Style: Elegant, scenic, and welcoming design inspired by Kashmir’s natural beauty (mountains, lakes, gardens, snow). Use high-quality visuals, smooth animations, and a trustworthy, premium feel.",
+          "make the best website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Theme is applied consistently (colors, typography, buttons, cards, spacing) across all pages.",
+        "Animations enhance UI without hurting usability (e.g., subtle fade/slide/hover transitions; no jarring motion).",
+        "No default/un-styled template sections remain."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build a detailed Tour Packages experience with clearly structured package cards and dedicated package details (inline expansion or separate section) covering: duration, places covered, inclusions (hotel/meals/transport/sightseeing), highlights, and price per person in INR; include categories: Honeymoon, Family, Group, Budget, Luxury, Adventure (Gulmarg/Pahalgam/Sonmarg), Winter Snow Tour, Houseboat & Dal Lake Experience; add a “Book Now” or “Enquire Now” CTA for each package.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Tour Packages Section (must be detailed)",
+          "Include well-structured packages with prices per person, duration, inclusions, and highlights.",
+          "Add popular categories such as: Kashmir Honeymoon Package ... Houseboat & Dal Lake Experience",
+          "“Book Now” or “Enquire Now” button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All listed package categories exist and display realistic INR per-person pricing.",
+        "Each package shows: duration, places covered, inclusions, highlights, and CTA.",
+        "Pricing is easily editable from a single, clearly named frontend data/config file (no scattered values)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement the inquiry/booking flow: (1) a contact form collecting name, phone, email, travel dates, and message; (2) “Enquire Now” CTAs pre-fill the inquiry context (selected package and/or custom plan details); (3) WhatsApp click-to-chat button; (4) mailto email inquiry link; (5) Google Maps embed for the business address.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Contact form with name, phone, email, travel dates, and message",
+          "WhatsApp click-to-chat button",
+          "Email inquiry integration",
+          "Google Maps location embed"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Contact form validates required fields (at minimum: name, phone or email, message) and shows a clear success/error state.",
+        "Clicking a package CTA carries the selected package name into the inquiry form/message.",
+        "WhatsApp button opens a wa.me link with a prefilled message containing business name and inquiry context.",
+        "Email inquiry link opens the user’s email client with the recipient set to geva41460@gmail.com and a sensible subject/body.",
+        "A map embed is visible on the Contact Us page and corresponds to the provided location text."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add backend support for persisting inquiries in the Motoko canister (single-actor): store submitted inquiries with timestamp and optional context (selected package/custom plan), and expose a query method to retrieve inquiries for internal review.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "allow easy inquiry and booking"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Submitting the contact form results in an inquiry record being stored in the canister.",
+        "Inquiry records include: name, phone, email, travel dates, message, context (if any), and createdAt timestamp.",
+        "A query endpoint returns a list of stored inquiries (for later wiring to an admin UI)."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create a Custom Tour Planner page with a guided form (e.g., number of travelers, budget range, interests, preferred destinations, dates) that generates a summary and routes it into the inquiry submission (contact form + WhatsApp + mailto).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Custom Tour Planner"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Custom Tour Planner collects at least: travelers, dates, budget, and interests/preferred locations.",
+        "Planner generates a readable summary that is included in the inquiry message/context when submitting.",
+        "User can proceed from planner to inquiry without losing entered information."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Create Gallery and Testimonials pages/sections with polished layouts: gallery grid with lightbox-style viewing (or modal viewer) and testimonials cards including names, short review text, and optional rating; include “trust badges” style elements (e.g., Local Expert, Handpicked Stays, Transparent Pricing, 24/7 Support) on relevant pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Gallery",
+          "Testimonials",
+          "Trust badges and customer reviews"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Gallery displays a responsive grid and allows viewing images larger (modal or dedicated view).",
+        "Testimonials display as readable cards and look good on mobile and desktop.",
+        "Trust badges are present and visually consistent with the theme."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement SEO-friendly structure and performance basics: semantic headings, descriptive page titles/meta descriptions, optimized/lazy-loaded images, and accessible navigation/components (keyboard focus states, aria labels where needed).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "SEO-friendly structure",
+          "Fast loading speed"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each page has a unique, descriptive document title and meta description.",
+        "Images are sized appropriately and do not block initial render (lazy load where applicable).",
+        "Navigation and forms are usable with keyboard and have visible focus styles."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add prominent, consistent CTAs across the site (e.g., “Explore Packages”, “Plan Your Trip”, “Enquire on WhatsApp”) and ensure business contact details are clearly visible (address, email, both phone numbers).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Clear call-to-action buttons",
+          "Contact Numbers: +91 9103264586, +91 9906581695",
+          "Location: Qazigund, Opposite Kashmir Public School, Anantnag, Jammu & Kashmir – 192221",
+          "Email: geva41460@gmail.com"
+        ]
+      },
+      "acceptanceCriteria": [
+        "At least one primary CTA is visible above the fold on the Home page.",
+        "Phone numbers and email appear on Contact page and in footer (and/or header) and are clickable (tel: / mailto:).",
+        "CTAs route to the correct section/page and work on mobile."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Generate and use custom static visual assets that match the Kashmir-inspired premium theme, and render them from frontend/public/assets/generated (do not serve generated images from the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Use high-quality visuals"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are placed under frontend/public/assets/generated and referenced directly by the frontend.",
+        "Home page includes a hero visual using the generated assets.",
+        "Gallery page includes at least some generated images if real photos are not provided."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use English for all user-facing text.",
+    "Backend must remain a single Motoko actor (no additional backend services).",
+    "Do not modify files under frontend/src/components/ui or the immutable hook paths listed in SYSTEM_CONTEXT; compose them from new components instead.",
+    "Do not use third-party authentication providers; only Internet Identity is allowed if authentication is later added.",
+    "Do not integrate external email/SMS providers (no SMTP/SendGrid/Twilio); email inquiries must use mailto and/or on-chain storage."
+  ],
+  "nonGoals": [
+    "Online payments/checkout.",
+    "Real-time chat or live agent messaging.",
+    "Third-party CRM integrations.",
+    "User accounts/customer login flows (unless explicitly requested later)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Premium scenic hero illustration of Kashmir mountains and a lake at sunrise, minimal and modern (kashmir-hero.dim_1600x900.png)",
+      "Minimal logo mark combining mountain + lake shapes, monochrome-friendly (kashmir-vibes-logo.dim_512x512.png)",
+      "Set of 6 scenic gallery images (mountains, houseboat, snow valley, garden, gondola/cable car, pine forest), cohesive style (gallery-set-01.dim_1200x800.png)",
+      "Subtle repeating pattern texture inspired by Kashmiri motifs, very light contrast (kashmir-pattern.dim_1200x1200.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

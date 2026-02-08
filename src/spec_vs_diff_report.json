@@ -1,0 +1,105 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-08T15:03:47.340Z",
+  "summary": "Diff adds a multi-page TanStack Router frontend skeleton with header/footer, packages cards/details, inquiry form helpers (WhatsApp + mailto + context prefill), gallery grid with lightbox modal, testimonials card, trust badges, and a Motoko backend actor with inquiry submission/query plus additional authorization/user-profile functionality. Several BuildRequest items cannot be confirmed because key page/config/asset files are omitted/truncated in the diff summary.",
+  "missing_requirements": [
+    {
+      "id": "REQ-4",
+      "requirement": "Google Maps embed is visible on the Contact Us page and corresponds to the provided location text.",
+      "reason": "No Contact Us page implementation or any map/embed code is shown in the visible diff summary, so the required Google Maps embed cannot be verified.",
+      "evidence": [
+        "frontend/src/App.tsx (routes include /contact but ContactPage content not shown/omitted)"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Each page has a unique, descriptive document title and meta description.",
+      "reason": "Only NotFoundPage is shown calling a meta hook; no evidence is provided for setting titles/meta descriptions on the 7 required pages.",
+      "evidence": [
+        "frontend/src/components/site/NotFoundPage.tsx",
+        "frontend/src/App.tsx (lists pages but page implementations not shown)"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "requirement": "Generated images are placed under frontend/public/assets/generated (hero, gallery set, pattern) and referenced by the frontend (Home hero visual and gallery images).",
+      "reason": "Only the logo image reference is shown; no evidence of the hero image, pattern usage, or the required gallery generated image set being present/referenced.",
+      "evidence": [
+        "frontend/src/components/site/BrandMark.tsx"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Inquiry records include createdAt timestamp (and context optional) and are persisted when submitting the contact form.",
+      "reason": "Backend inquiry type uses field name \"timestamp\" rather than \"createdAt\" as specified in acceptance criteria; also persistence wiring from the contact form to this canister cannot be fully verified from the truncated hook/agent layer.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/inquiry/InquiryForm.tsx (truncated, uses useSubmitInquiry hook not shown)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Backend authorization/access-control system with admin/user permissions gating queries and profile access.",
+      "reason": "BuildRequest did not ask for roles/authorization, admin-only access, or any access-control framework; it also explicitly lists user accounts/login flows as non-goals.",
+      "evidence": [
+        "backend/main.mo (imports MixinAuthorization, AccessControl; permission checks in getInquiries/getUserProfile/getCallerUserProfile/saveCallerUserProfile)"
+      ]
+    },
+    {
+      "description": "User profile storage and profile read/write endpoints on the backend.",
+      "reason": "Not requested; non-goals include user accounts/customer login flows.",
+      "evidence": [
+        "backend/main.mo (UserProfile type, userProfiles map, getCallerUserProfile/getUserProfile/saveCallerUserProfile)"
+      ]
+    }
+  ],
+  "confidence": 0.64,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/gallery/GalleryGrid.tsx",
+    "frontend/src/components/gallery/GalleryLightbox.tsx",
+    "frontend/src/components/inquiry/InquiryForm.tsx",
+    "frontend/src/components/inquiry/MailtoLink.tsx",
+    "frontend/src/components/inquiry/WhatsAppButton.tsx",
+    "frontend/src/components/inquiry/inquiryContext.ts",
+    "frontend/src/components/packages/PackageCard.tsx",
+    "frontend/src/components/packages/PackageDetails.tsx",
+    "frontend/src/components/planner/CustomPlannerForm.tsx",
+    "frontend/src/components/planner/plannerSummary.ts",
+    "frontend/src/components/site/BrandMark.tsx",
+    "frontend/src/components/site/NotFoundPage.tsx",
+    "frontend/src/components/site/PrimaryCtas.tsx",
+    "frontend/src/components/site/SiteFooter.tsx",
+    "frontend/src/components/site/SiteHeader.tsx",
+    "frontend/src/components/site/SiteLayout.tsx",
+    "frontend/src/components/site/TrustBadges.tsx",
+    "frontend/src/components/testimonials/TestimonialCard.tsx",
+    "frontend/src/config/businessInfo.ts",
+    "frontend/src/data/galleryImages.ts",
+    "frontend/src/data/testimonials.ts",
+    "frontend/src/data/tourPackages.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/usePageMeta.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AboutPage.tsx",
+    "frontend/src/pages/ContactPage.tsx",
+    "frontend/src/pages/CustomPlannerPage.tsx",
+    "frontend/src/pages/GalleryPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/PackagesPage.tsx",
+    "frontend/src/pages/TestimonialsPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

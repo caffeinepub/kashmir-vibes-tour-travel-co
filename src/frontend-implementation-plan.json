@@ -1,0 +1,433 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Kashmir Vibes Tour & Travel Co — Frontend marketing site with packages & inquiry flow",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a cohesive mobile-first multi-page marketing site with consistent header/footer and 7 required pages.",
+      "acceptanceCriteria": [
+        "A responsive header navigation provides access to all 7 pages/sections on desktop and mobile.",
+        "Each page has clear headings, readable typography, and consistent spacing.",
+        "Footer includes business name, address, email, phone numbers, and social icons placeholders/links."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell with React Router wiring for Home, About Us, Tour Packages, Custom Tour Planner, Gallery, Testimonials, and Contact Us routes; ensure routes are not orphaned and render within a shared layout."
+        },
+        {
+          "path": "frontend/src/components/site/SiteLayout.tsx",
+          "operation": "create",
+          "description": "Create a shared layout component that composes the site header, footer, and main content container for consistent spacing and page structure."
+        },
+        {
+          "path": "frontend/src/components/site/SiteHeader.tsx",
+          "operation": "create",
+          "description": "Create a responsive header with nav links to all 7 pages and a mobile menu (use shadcn-ui primitives like Sheet/NavigationMenu if available). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/site/SiteFooter.tsx",
+          "operation": "create",
+          "description": "Create a consistent footer containing business name, full address, clickable email/phone, and social icon placeholders/links (use shadcn-ui button/icon patterns if available). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Implement the Home page sections (hero, key offerings, featured packages teaser, trust badges, primary CTAs) using the shared layout."
+        },
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "create",
+          "description": "Implement About Us page content with premium typography and structured sections (mission, local expertise, why choose us)."
+        },
+        {
+          "path": "frontend/src/pages/PackagesPage.tsx",
+          "operation": "create",
+          "description": "Implement the Tour Packages page that renders package cards and details from a single data/config source; include CTA wiring into inquiry flow."
+        },
+        {
+          "path": "frontend/src/pages/CustomPlannerPage.tsx",
+          "operation": "create",
+          "description": "Implement the Custom Tour Planner page with guided form, summary generation, and navigation into the inquiry flow without losing data."
+        },
+        {
+          "path": "frontend/src/pages/GalleryPage.tsx",
+          "operation": "create",
+          "description": "Implement the Gallery page with responsive grid and modal/lightbox viewer for larger image viewing."
+        },
+        {
+          "path": "frontend/src/pages/TestimonialsPage.tsx",
+          "operation": "create",
+          "description": "Implement the Testimonials page with testimonial cards and a trust/assurance section consistent with the theme."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "create",
+          "description": "Implement the Contact Us page including inquiry form, WhatsApp click-to-chat, mailto link, and a Google Maps embed for the provided address."
+        },
+        {
+          "path": "frontend/src/components/site/NotFoundPage.tsx",
+          "operation": "create",
+          "description": "Add a simple 404 page to handle unknown routes while keeping navigation consistent with header/footer."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Apply a Kashmir-inspired premium theme with consistent Tailwind styling and subtle lightweight animations across all pages.",
+      "acceptanceCriteria": [
+        "Theme is applied consistently (colors, typography, buttons, cards, spacing) across all pages.",
+        "Animations enhance UI without hurting usability (e.g., subtle fade/slide/hover transitions; no jarring motion).",
+        "No default/un-styled template sections remain."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme tokens (brand colors, gradients, shadows, background image utilities) to match a scenic Kashmir-inspired premium feel, and standardize reusable design tokens."
+        },
+        {
+          "path": "frontend/src/styles/siteTheme.ts",
+          "operation": "create",
+          "description": "Create a small theme helper module (e.g., shared className constants for buttons/cards/sections) to keep styling consistent and avoid scattered styling decisions."
+        },
+        {
+          "path": "frontend/src/components/site/TrustBadges.tsx",
+          "operation": "create",
+          "description": "Create a reusable trust badges component (Local Expert, Handpicked Stays, Transparent Pricing, 24/7 Support) using shadcn-ui Card/Badge primitives if available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/index.css",
+          "operation": "rename",
+          "description": "Rename the existing global stylesheet to frontend/src/index.css so it matches the import used by frontend/src/main.tsx and can host global theme styles."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add site-wide base styles (typography defaults, focus styles, optional subtle background pattern application) while remaining Tailwind-based and lightweight; ensure consistent spacing and readable typography."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Create a detailed Tour Packages experience with categories, structured package cards/details, and per-package Enquire/Book CTAs.",
+      "acceptanceCriteria": [
+        "All listed package categories exist and display realistic INR per-person pricing.",
+        "Each package shows: duration, places covered, inclusions, highlights, and CTA.",
+        "Pricing is easily editable from a single, clearly named frontend data/config file (no scattered values)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/data/tourPackages.ts",
+          "operation": "create",
+          "description": "Create a single, clearly named data/config file exporting all package categories and package definitions (duration, places covered, inclusions, highlights, INR price per person, and display labels) to keep pricing editable in one place."
+        },
+        {
+          "path": "frontend/src/components/packages/PackageCard.tsx",
+          "operation": "create",
+          "description": "Create a package card component with structured fields and a prominent CTA; use shadcn-ui Card/Button/Badge components if available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/packages/PackageDetails.tsx",
+          "operation": "create",
+          "description": "Create a details view (inline expansion via Accordion/Collapsible or a modal/dialog) showing duration, places covered, inclusions, highlights, and price; use shadcn-ui Accordion/Dialog if available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/PackagesPage.tsx",
+          "operation": "modify",
+          "description": "Render package categories and packages from frontend/src/data/tourPackages.ts; wire each package CTA to the inquiry flow by passing the selected package name as inquiry context (route state and/or query params)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement inquiry/booking flow with validated contact form, prefilled context from CTAs/planner, WhatsApp click-to-chat, mailto link, and Google Maps embed.",
+      "acceptanceCriteria": [
+        "Contact form validates required fields (at minimum: name, phone or email, message) and shows a clear success/error state.",
+        "Clicking a package CTA carries the selected package name into the inquiry form/message.",
+        "WhatsApp button opens a wa.me link with a prefilled message containing business name and inquiry context.",
+        "Email inquiry link opens the user’s email client with the recipient set to geva41460@gmail.com and a sensible subject/body.",
+        "A map embed is visible on the Contact Us page and corresponds to the provided location text."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/inquiry/InquiryForm.tsx",
+          "operation": "create",
+          "description": "Create a validated inquiry form collecting name, phone, email, travel dates, and message; include success/error UI states using shadcn-ui Form/Input/Textarea/Alert components if available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/inquiry/inquiryContext.ts",
+          "operation": "create",
+          "description": "Create helpers to build/parse inquiry context (selected package and/or custom planner summary) from route state/query params and to format a user-friendly combined message for submission/WhatsApp/mailto."
+        },
+        {
+          "path": "frontend/src/hooks/useSubmitInquiry.ts",
+          "operation": "create",
+          "description": "Create a React hook that calls the backend capability submitInquiry(...) via useActor and returns loading/success/error state for the form (no authentication required for submission)."
+        },
+        {
+          "path": "frontend/src/components/inquiry/WhatsAppButton.tsx",
+          "operation": "create",
+          "description": "Create a WhatsApp click-to-chat button that opens a wa.me link with a prefilled message containing the business name and inquiry context; use shadcn-ui Button if available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/inquiry/MailtoLink.tsx",
+          "operation": "create",
+          "description": "Create a mailto link builder for geva41460@gmail.com with sensible subject/body including inquiry context; ensure it is keyboard accessible and clearly labeled."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Compose InquiryForm, WhatsAppButton, and MailtoLink on the Contact page; add a Google Maps iframe embed and show the provided address text; ensure inquiry context prefill works when navigated from package CTAs or planner."
+        },
+        {
+          "path": "frontend/src/pages/PackagesPage.tsx",
+          "operation": "modify",
+          "description": "Ensure each package CTA navigates to Contact page with prefilled context (selected package name and key details) without requiring user login."
+        },
+        {
+          "path": "frontend/src/pages/CustomPlannerPage.tsx",
+          "operation": "modify",
+          "description": "Ensure the planner 'Proceed to Enquiry' action routes to Contact page while carrying the generated planner summary as inquiry context for form/WhatsApp/mailto."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create a Custom Tour Planner guided form that generates a summary and routes it into the inquiry submission flow.",
+      "acceptanceCriteria": [
+        "Custom Tour Planner collects at least: travelers, dates, budget, and interests/preferred locations.",
+        "Planner generates a readable summary that is included in the inquiry message/context when submitting.",
+        "User can proceed from planner to inquiry without losing entered information."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/planner/CustomPlannerForm.tsx",
+          "operation": "create",
+          "description": "Create a guided planner form collecting travelers, dates, budget range, interests, and preferred destinations; use shadcn-ui Form components if available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/planner/plannerSummary.ts",
+          "operation": "create",
+          "description": "Create summary generation utilities that convert planner inputs into a readable multi-line text summary for inquiry context and messaging."
+        },
+        {
+          "path": "frontend/src/pages/CustomPlannerPage.tsx",
+          "operation": "modify",
+          "description": "Use CustomPlannerForm and plannerSummary utilities; add a clear CTA to proceed to Contact with context carried via navigation state/query params."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Enhance inquiry prefill behavior to accept planner summary context and render it into the message field and WhatsApp/mailto builders."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement Gallery and Testimonials pages with polished layouts, plus trust badges on relevant pages.",
+      "acceptanceCriteria": [
+        "Gallery displays a responsive grid and allows viewing images larger (modal or dedicated view).",
+        "Testimonials display as readable cards and look good on mobile and desktop.",
+        "Trust badges are present and visually consistent with the theme."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/data/galleryImages.ts",
+          "operation": "create",
+          "description": "Create a single data file listing gallery image sources and alt text (wired to generated assets) to keep the gallery maintainable."
+        },
+        {
+          "path": "frontend/src/components/gallery/GalleryGrid.tsx",
+          "operation": "create",
+          "description": "Create a responsive gallery grid component with accessible image cards and lazy-loading behavior."
+        },
+        {
+          "path": "frontend/src/components/gallery/GalleryLightbox.tsx",
+          "operation": "create",
+          "description": "Create a lightbox-style modal viewer for larger image viewing (use shadcn-ui Dialog if available). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/GalleryPage.tsx",
+          "operation": "modify",
+          "description": "Render GalleryGrid and GalleryLightbox; ensure layout is polished and mobile-friendly and uses generated assets when real photos are not provided."
+        },
+        {
+          "path": "frontend/src/data/testimonials.ts",
+          "operation": "create",
+          "description": "Create a testimonials data/config file with name, review text, and optional rating to render consistent testimonial cards."
+        },
+        {
+          "path": "frontend/src/components/testimonials/TestimonialCard.tsx",
+          "operation": "create",
+          "description": "Create testimonial cards (name, review, optional rating) using shadcn-ui Card/Badge primitives if available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/TestimonialsPage.tsx",
+          "operation": "modify",
+          "description": "Render testimonial cards in a responsive layout and include trust badges to reinforce credibility."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Add trust badges section to the Home page in a prominent but tasteful placement consistent with the premium theme."
+        },
+        {
+          "path": "frontend/src/pages/PackagesPage.tsx",
+          "operation": "modify",
+          "description": "Add trust badges near pricing/CTA areas to reinforce transparency and support."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Add SEO-friendly structure and basic performance/accessibility improvements (titles/meta, semantic headings, lazy images, focus/aria).",
+      "acceptanceCriteria": [
+        "Each page has a unique, descriptive document title and meta description.",
+        "Images are sized appropriately and do not block initial render (lazy load where applicable).",
+        "Navigation and forms are usable with keyboard and have visible focus styles."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add a default meta description tag (and keep existing title) so per-page code can update it; ensure base semantic tags remain intact."
+        },
+        {
+          "path": "frontend/src/hooks/usePageMeta.ts",
+          "operation": "create",
+          "description": "Create a small hook to set document.title and update the meta description tag per route without adding heavy dependencies."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure each route/page sets its unique title and meta description via usePageMeta and uses semantic headings (single H1 per page)."
+        },
+        {
+          "path": "frontend/src/components/site/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Ensure header navigation is keyboard accessible, has visible focus states, and includes aria-labels for mobile menu controls (use shadcn-ui patterns where applicable). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/inquiry/InquiryForm.tsx",
+          "operation": "modify",
+          "description": "Ensure form controls have associated labels, required field validation messaging is accessible, and focus is managed on success/error states."
+        },
+        {
+          "path": "frontend/src/components/gallery/GalleryGrid.tsx",
+          "operation": "modify",
+          "description": "Ensure gallery images include descriptive alt text and are lazy-loaded; avoid blocking initial render for below-the-fold images."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add/confirm visible focus styles (focus rings) and consistent typography defaults to meet accessibility expectations while staying Tailwind-based."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add prominent, consistent CTAs site-wide and ensure contact details are clearly visible and clickable.",
+      "acceptanceCriteria": [
+        "At least one primary CTA is visible above the fold on the Home page.",
+        "Phone numbers and email appear on Contact page and in footer (and/or header) and are clickable (tel: / mailto:).",
+        "CTAs route to the correct section/page and work on mobile."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/config/businessInfo.ts",
+          "operation": "create",
+          "description": "Create a single config file for business contact details (address, email, phone numbers, WhatsApp number) used across header/footer/contact/CTAs to avoid scattered values."
+        },
+        {
+          "path": "frontend/src/components/site/PrimaryCtas.tsx",
+          "operation": "create",
+          "description": "Create reusable CTA components/blocks (Explore Packages, Plan Your Trip, Enquire on WhatsApp) using shadcn-ui Button if available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Add an above-the-fold primary CTA block and secondary CTAs that route to Packages and Custom Planner; ensure CTA buttons are prominent on mobile."
+        },
+        {
+          "path": "frontend/src/components/site/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Add a small, tasteful 'Enquire' / 'WhatsApp' CTA in the header for quick access on mobile/desktop while keeping navigation clear. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/site/SiteFooter.tsx",
+          "operation": "modify",
+          "description": "Wire footer contact details from frontend/src/config/businessInfo.ts and ensure email/phone are clickable; include social placeholders."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Ensure contact details (address, email, both phone numbers) are prominently displayed and clickable; include WhatsApp CTA near the form."
+        },
+        {
+          "path": "frontend/src/pages/PackagesPage.tsx",
+          "operation": "modify",
+          "description": "Ensure package CTAs route correctly to Contact with context prefill and work well on mobile."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Wire required generated static visual assets from frontend/public/assets/generated into the hero, branding, and gallery (no backend serving).",
+      "acceptanceCriteria": [
+        "Generated images are placed under frontend/public/assets/generated and referenced directly by the frontend.",
+        "Home page includes a hero visual using the generated assets.",
+        "Gallery page includes at least some generated images if real photos are not provided."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/kashmir-hero.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated hero image asset file at frontend/public/assets/generated/kashmir-hero.dim_1600x900.png (static asset; do not serve from backend)."
+        },
+        {
+          "path": "frontend/public/assets/generated/kashmir-vibes-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated logo mark asset file at frontend/public/assets/generated/kashmir-vibes-logo.dim_512x512.png (static asset; do not serve from backend)."
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-set-01.dim_1200x800.png",
+          "operation": "create",
+          "description": "Add the generated gallery set asset file at frontend/public/assets/generated/gallery-set-01.dim_1200x800.png (static asset; do not serve from backend)."
+        },
+        {
+          "path": "frontend/public/assets/generated/kashmir-pattern.dim_1200x1200.png",
+          "operation": "create",
+          "description": "Add the generated subtle pattern asset file at frontend/public/assets/generated/kashmir-pattern.dim_1200x1200.png (static asset; do not serve from backend)."
+        },
+        {
+          "path": "frontend/src/components/site/BrandMark.tsx",
+          "operation": "create",
+          "description": "Create a small brand component that renders the generated logo asset frontend/public/assets/generated/kashmir-vibes-logo.dim_512x512.png with accessible alt text and consistent sizing."
+        },
+        {
+          "path": "frontend/src/components/site/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Use the BrandMark component in the header to display the generated logo and reinforce branding (Verify the component's usage instructions before implementing if using shadcn-ui primitives)."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Add a hero section that renders frontend/public/assets/generated/kashmir-hero.dim_1600x900.png as the primary visual with overlayed headline and primary CTAs; ensure image loading is performant."
+        },
+        {
+          "path": "frontend/src/pages/GalleryPage.tsx",
+          "operation": "modify",
+          "description": "Wire gallery data to include frontend/public/assets/generated/gallery-set-01.dim_1200x800.png (and, if desired, split/crop usage in UI) so the gallery has generated imagery when real photos are not provided."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Optionally apply frontend/public/assets/generated/kashmir-pattern.dim_1200x1200.png as a very subtle background texture (light contrast) in a Tailwind-friendly way without harming readability/performance."
+        }
+      ]
+    }
+  ]
+}
