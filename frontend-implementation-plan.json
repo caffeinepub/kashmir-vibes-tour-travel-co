@@ -1,0 +1,28 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add Google AdSense Auto Ads script to site head",
+  "requirements": [
+    {
+      "id": "REQ-14",
+      "summary": "Ensure the Google AdSense Auto Ads script is present in the <head> of frontend/index.html without duplication, and verify frontend/public/ads.txt contains the correct publisher authorization line",
+      "acceptanceCriteria": [
+        "The AdSense script tag with client=ca-pub-4690146773524104 appears exactly once inside the <head> of frontend/index.html.",
+        "No duplicate AdSense script tags exist in frontend/index.html.",
+        "frontend/public/ads.txt exists and contains exactly: google.com, pub-4690146773524104, DIRECT, f08c47fec0942fa0"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Verify that the Google AdSense Auto Ads script tag <script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4690146773524104\" crossorigin=\"anonymous\"></script> is present exactly once inside the <head> section. If it already exists from a previous build, confirm it is correct and do not add a duplicate. If it does not exist, add it to the <head> section before the closing </head> tag."
+        },
+        {
+          "path": "frontend/public/ads.txt",
+          "operation": "modify",
+          "description": "Verify that the file contains exactly the line: google.com, pub-4690146773524104, DIRECT, f08c47fec0942fa0. If the file already contains this exact content from a previous build, make no changes. If the content differs or the file does not exist, ensure it contains only this single line with no extra whitespace or additional content."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "kind": "build_request",
+  "title": "Add Google AdSense Auto Ads script to site head",
+  "projectName": "Kashmir Vibes",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-14",
+      "text": "Ensure the Google AdSense Auto Ads script `<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4690146773524104\" crossorigin=\"anonymous\"></script>` is present inside the `<head>` tag of `frontend/index.html`. If it is already present from a previous build, confirm it is correct and make no duplicate additions. Also confirm `frontend/public/ads.txt` contains exactly: `google.com, pub-4690146773524104, DIRECT, f08c47fec0942fa0`.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4690146773524104\" crossorigin=\"anonymous\"></script>between the <head></head> tags on each page of my site."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The AdSense script tag with client=ca-pub-4690146773524104 appears exactly once inside the <head> of frontend/index.html.",
+        "No duplicate AdSense script tags exist in frontend/index.html.",
+        "frontend/public/ads.txt exists and contains exactly: google.com, pub-4690146773524104, DIRECT, f08c47fec0942fa0"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not add the AdSense script more than once — check for an existing instance before inserting.",
+    "Do not modify any immutable frontend paths.",
+    "Do not route ad-related assets through the backend."
+  ],
+  "nonGoals": [
+    "Placing manual ad units in specific page sections.",
+    "Any changes to backend logic.",
+    "Any changes to page content, layout, or styling."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

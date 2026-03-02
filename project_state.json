@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "Build a modern, professional, mobile-friendly website for the travel agency \"Kashmir Vibes Tour & Travel Co\" to showcase Kashmir tour packages and drive inquiries/bookings.",
+  "architectural_notes": [
+    "Mobile-first responsive design; performance and SEO as first-class requirements",
+    "Tour package data should be structured so pricing/content is easily editable"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-cohesive-modern-mobile-first-marketing-website-for-the-travel-agency-kashmir-vibes-tour-travel-co-with-a-consistent-navigation-header-and-footer-and-sections-pages-home-about-us-tour-packages-custom-tour-planner-gallery-testimonials-contact-us",
+      "title": "Create a cohesive, modern, mobile-first marketing website for the travel agency “Kashmir Vibes Tour & Travel Co” with a consistent navigation header and footer, and sections/pages: Home, About Us, Tour Packages, Custom Tour Planner, Gallery, Testimonials, Contact Us.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-elegant-scenic-welcoming-visual-theme-inspired-by-kashmir-s-nature-mountains-lakes-gardens-snow-with-a-premium-trustworthy-feel-using-smooth-but-lightweight-animations-and-consistent-tailwind-based-styling-across-all-pages",
+      "title": "Implement an elegant, scenic, welcoming visual theme inspired by Kashmir’s nature (mountains/lakes/gardens/snow) with a premium, trustworthy feel, using smooth but lightweight animations and consistent Tailwind-based styling across all pages.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-detailed-tour-packages-experience-with-clearly-structured-package-cards-and-dedicated-package-details-inline-expansion-or-separate-section-covering-duration-places-covered-inclusions-hotel-meals-transport-sightseeing-highlights-and-price-per-person-in-inr-include-categories-honeymoon-family-group-budget-luxury-adventure-gulmarg-pahalgam-sonmarg-winter-snow-tour-houseboat-dal-lake-experience-add-a-book-now-or-enquire-now-cta-for-each-package",
+      "title": "Build a detailed Tour Packages experience with clearly structured package cards and dedicated package details (inline expansion or separate section) covering: duration, places covered, inclusions (hotel/meals/transport/sightseeing), highlights, and price per person in INR; include categories: Honeymoon, Family, Group, Budget, Luxury, Adventure (Gulmarg/Pahalgam/Sonmarg), Winter Snow Tour, Houseboat & Dal Lake Experience; add a “Book Now” or “Enquire Now” CTA for each package.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-inquiry-booking-flow-1-a-contact-form-collecting-name-phone-email-travel-dates-and-message-2-enquire-now-ctas-pre-fill-the-inquiry-context-selected-package-and-or-custom-plan-details-3-whatsapp-click-to-chat-button-4-mailto-email-inquiry-link-5-google-maps-embed-for-the-business-address",
+      "title": "Implement the inquiry/booking flow: (1) a contact form collecting name, phone, email, travel dates, and message; (2) “Enquire Now” CTAs pre-fill the inquiry context (selected package and/or custom plan details); (3) WhatsApp click-to-chat button; (4) mailto email inquiry link; (5) Google Maps embed for the business address.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-custom-tour-planner-page-with-a-guided-form-e-g-number-of-travelers-budget-range-interests-preferred-destinations-dates-that-generates-a-summary-and-routes-it-into-the-inquiry-submission-contact-form-whatsapp-mailto",
+      "title": "Create a Custom Tour Planner page with a guided form (e.g., number of travelers, budget range, interests, preferred destinations, dates) that generates a summary and routes it into the inquiry submission (contact form + WhatsApp + mailto).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-gallery-and-testimonials-pages-sections-with-polished-layouts-gallery-grid-with-lightbox-style-viewing-or-modal-viewer-and-testimonials-cards-including-names-short-review-text-and-optional-rating-include-trust-badges-style-elements-e-g-local-expert-handpicked-stays-transparent-pricing-24-7-support-on-relevant-pages",
+      "title": "Create Gallery and Testimonials pages/sections with polished layouts: gallery grid with lightbox-style viewing (or modal viewer) and testimonials cards including names, short review text, and optional rating; include “trust badges” style elements (e.g., Local Expert, Handpicked Stays, Transparent Pricing, 24/7 Support) on relevant pages.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-seo-friendly-structure-and-performance-basics-semantic-headings-descriptive-page-titles-meta-descriptions-optimized-lazy-loaded-images-and-accessible-navigation-components-keyboard-focus-states-aria-labels-where-needed",
+      "title": "Implement SEO-friendly structure and performance basics: semantic headings, descriptive page titles/meta descriptions, optimized/lazy-loaded images, and accessible navigation/components (keyboard focus states, aria labels where needed).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-prominent-consistent-ctas-across-the-site-e-g-explore-packages-plan-your-trip-enquire-on-whatsapp-and-ensure-business-contact-details-are-clearly-visible-address-email-both-phone-numbers",
+      "title": "Add prominent, consistent CTAs across the site (e.g., “Explore Packages”, “Plan Your Trip”, “Enquire on WhatsApp”) and ensure business contact details are clearly visible (address, email, both phone numbers).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-use-custom-static-visual-assets-that-match-the-kashmir-inspired-premium-theme-and-render-them-from-frontend-public-assets-generated-do-not-serve-generated-images-from-the-backend",
+      "title": "Generate and use custom static visual assets that match the Kashmir-inspired premium theme, and render them from frontend/public/assets/generated (do not serve generated images from the backend).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-gallery-image-dataset-to-include-realistic-photo-style-images-for-gulmarg-srinagar-dal-lake-sonamarg-and-pahalgam-and-ensure-the-gallery-grid-lightbox-display-each-with-correct-title-and-alt-text",
+      "title": "Update the Gallery image dataset to include realistic (photo-style) images for Gulmarg, Srinagar, Dal Lake, Sonamarg, and Pahalgam, and ensure the Gallery grid/lightbox display each with correct title and alt text.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-new-realistic-photo-style-static-gallery-images-for-gulmarg-srinagar-dal-lake-sonamarg-and-pahalgam-under-frontend-public-assets-generated-and-use-them-in-the-gallery",
+      "title": "Add new realistic (photo-style) static gallery images for Gulmarg, Srinagar, Dal Lake, Sonamarg, and Pahalgam under `frontend/public/assets/generated` and use them in the Gallery.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-google-adsense-auto-ads-script-to-frontend-index-html-inside-the-head-tag-using-publisher-id-ca-pub-4690146773524104-the-script-tag-should-be-script-async-src-https-pagead2-googlesyndication-com-pagead-js-adsbygoogle-js-client-ca-pub-4690146773524104-crossorigin-anonymous-script-also-add-the-ads-txt-file-at-frontend-public-ads-txt-containing-exactly-google-com-pub-4690146773524104-direct-f08c47fec0942fa0",
+      "title": "Add the Google AdSense Auto Ads script to `frontend/index.html` inside the `<head>` tag using Publisher ID `ca-pub-4690146773524104`. The script tag should be: `<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4690146773524104\" crossorigin=\"anonymous\"></script>`. Also add the ads.txt file at `frontend/public/ads.txt` containing exactly: `google.com, pub-4690146773524104, DIRECT, f08c47fec0942fa0`.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create core website structure and pages: Home, About Us, Tour Packages, Custom Tour Planner, Gallery, Testimonials, Contact Us",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement detailed Tour Packages section with editable INR per-person pricing, duration, places covered, inclusions, highlights, and Book/Enquire CTA buttons across package categories",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add inquiry/booking contact features: contact form (name, phone, email, travel dates, message), WhatsApp click-to-chat, email inquiry integration, and Google Maps embed",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Apply design style: elegant/scenic Kashmir-inspired visuals, smooth animations, premium/trustworthy look, fully mobile-friendly",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add marketing/quality extras: SEO-friendly structure, fast loading performance, social media icons, clear CTAs, trust badges and customer reviews",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Add backend support for persisting inquiries in the Motoko canister (single-actor): store submitted inquiries with timestamp and optional context (selected package/custom plan), and expose a query method to retrieve inquiries for internal review.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Update Gallery to use real-style photos of Gulmarg, Srinagar, Dal Lake, Sonamarg, and Pahalgam",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Add Google AdSense code (Publisher ID: pub-4690146773524104) to the website for ad monetization",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Ensure the Google AdSense Auto Ads script `<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4690146773524104\" crossorigin=\"anonymous\"></script>` is present inside the `<head>` tag of `frontend/index.html`. If it is already present from a previous build, confirm it is correct and make no duplicate additions. Also confirm `frontend/public/ads.txt` contains exactly: `google.com, pub-4690146773524104, DIRECT, f08c47fec0942fa0`.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Kashmir Vibes Tour & Travel Co",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

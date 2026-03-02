@@ -1,0 +1,29 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-02T06:12:21.530Z",
+  "summary": "The diff only shows a modification to `project_state.json` (a metadata/state tracking file). Neither `frontend/index.html` nor `frontend/public/ads.txt` were added or modified. REQ-14 requires the AdSense script to be present in `frontend/index.html` and `frontend/public/ads.txt` to exist with the correct content — neither of these changes are reflected in the diff.",
+  "missing_requirements": [
+    {
+      "id": "REQ-14",
+      "requirement": "Ensure the Google AdSense Auto Ads script is present inside the <head> tag of frontend/index.html exactly once.",
+      "reason": "The diff does not show any changes to frontend/index.html. The AdSense script tag with client=ca-pub-4690146773524104 cannot be confirmed as added or present.",
+      "evidence": [
+        "frontend/index.html"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "frontend/public/ads.txt must exist and contain exactly: google.com, pub-4690146773524104, DIRECT, f08c47fec0942fa0",
+      "reason": "No file named frontend/public/ads.txt appears in the added or modified files list. The diff shows 0 added files and only project_state.json was modified.",
+      "evidence": [
+        "frontend/public/ads.txt"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.95,
+  "changed_files": [
+    "project_state.json"
+  ]
+}
